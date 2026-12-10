@@ -1,4 +1,4 @@
-name: Build Android app
+name: Build AB Studios app
 
 on:
   push:
@@ -12,13 +12,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
@@ -28,6 +28,8 @@ jobs:
 
       - name: Bundle fonts and MP3 encoder for offline use
         run: node scripts/prepare.js
+        env:
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
 
       - name: Create the Android project
         run: npx cap add android
@@ -46,16 +48,16 @@ jobs:
         run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Name the APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk AngelBenchStudio.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk ABStudios.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: AngelBenchStudio-apk
-          path: AngelBenchStudio.apk
+          name: ABStudios-apk
+          path: ABStudios.apk
 
       - name: Publish to the Latest release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest AngelBenchStudio.apk --target "${{ github.sha }}" --title "Angel Bench Studio · build ${{ github.run_number }}" --notes "Tap AngelBenchStudio.apk below on your phone to download and install it."
+          gh release create latest ABStudios.apk --target "${{ github.sha }}" --title "AB Studios · build ${{ github.run_number }}" --notes "Tap ABStudios.apk below on your phone to download and install it."

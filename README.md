@@ -1,17 +1,19 @@
-# Angel Bench Studio
+# AB Studios
 
-An offline Android app version of Angel Bench Studio: the illustrated control room, outboard rack, mix console, rhythm station, keyboard with mic tuner, listening lab, and the mini DAW with vocal tuning, harmonies, mastering chain and LUFS meter.
+An offline Android app: the illustrated control room, outboard rack, mix console, rhythm station, keyboard with mic tuner, listening lab, and the mini DAW with vocal tuning, harmonies, mastering chain and LUFS meter.
 
 ## Install on your phone
 
 1. Open **Releases → Latest** in this repository on your phone.
-2. Tap **AngelBenchStudio.apk** to download it.
+2. Tap **ABStudios.apk** to download it.
 3. Open the download. If Android asks, allow installs from your browser or Files app ("Install unknown apps"), then tap **Install**.
 4. The first time you record or use the tuner, allow microphone access.
 
-Exports (MP3, WAV, project files) are saved to **Documents/Angel Bench** on the phone, and the share menu opens so you can send them to a music app, Drive or anywhere else.
+Exports (MP3, WAV, project files) are saved to **Documents/AB Studios** on the phone, and the share menu opens so you can send them to a music app, Drive or anywhere else.
 
 ## Updating the app
+
+When the app opens with internet, it checks for a newer build and shows **Update ready · Install**. Tap it, open the download, and tap Install.
 
 Every change pushed to `main` builds a new APK automatically (Actions tab, about 5 minutes) and replaces the file in **Releases → Latest**. Install it over the old app; your songs stay.
 

@@ -1,8 +1,8 @@
 {
-  "name": "angel-bench-studio",
+  "name": "ab-studios",
   "version": "1.0.0",
   "private": true,
-  "description": "Angel Bench Studio: control room, mini DAW, vocal tools, mastering and tuner as an offline Android app.",
+  "description": "AB Studios: control room, mini DAW, vocal tools, mastering and tuner as an offline Android app.",
   "scripts": {
     "prepare-web": "node scripts/prepare.js",
     "android": "node scripts/prepare.js && npx cap add android && node scripts/patch-android.js && npx cap sync android"

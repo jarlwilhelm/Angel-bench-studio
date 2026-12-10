@@ -2,6 +2,13 @@
 const fs = require('fs'), path = require('path');
 const www = path.join(__dirname, '..', 'www'), nm = path.join(__dirname, '..', 'node_modules');
 
+// Build number, so the app can tell when a newer build is on GitHub
+try {
+  const idx = path.join(www, 'index.html'), run = parseInt(process.env.GITHUB_RUN_NUMBER || '0', 10);
+  fs.writeFileSync(idx, fs.readFileSync(idx, 'utf8').replace('<head>', '<head><script>window.AB_BUILD=' + run + '</script>'));
+  console.log('Build number', run);
+} catch (e) { console.warn('Build number not set:', e.message); }
+
 // MP3 encoder (the studio loads ./lame.min.js first)
 try {
   fs.copyFileSync(path.join(nm, 'lamejs', 'lame.min.js'), path.join(www, 'lame.min.js'));

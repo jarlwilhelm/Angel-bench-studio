@@ -1,0 +1,23 @@
+{
+  "name": "angel-bench-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Angel Bench Studio: control room, mini DAW, vocal tools, mastering and tuner as an offline Android app.",
+  "scripts": {
+    "prepare-web": "node scripts/prepare.js",
+    "android": "node scripts/prepare.js && npx cap add android && node scripts/patch-android.js && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/filesystem": "^7.0.0",
+    "@capacitor/share": "^7.0.0",
+    "@fontsource/barlow-condensed": "^5.0.0",
+    "@fontsource/inter": "^5.0.0",
+    "@fontsource/playfair-display": "^5.0.0",
+    "@fontsource/share-tech-mono": "^5.0.0",
+    "lamejs": "1.2.1"
+  }
+}
